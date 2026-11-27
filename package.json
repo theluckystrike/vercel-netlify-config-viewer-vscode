@@ -1,0 +1,320 @@
+{
+  "name": "zovo-vercel-netlify-config-viewer",
+  "displayName": "Vercel & Netlify Config Viewer",
+  "description": "Inspect vercel.json, netlify.toml, _redirects and _headers files offline in VS Code: route priority map, rewrites, redirects, security headers and CSP audit, cron schedule preview and serverless or edge functions with zero cloud calls.",
+  "version": "0.1.0",
+  "publisher": "zovo",
+  "license": "MIT",
+  "icon": "icon.png",
+  "galleryBanner": {
+    "color": "#0F172A",
+    "theme": "dark"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/theluckystrike/vercel-netlify-config-viewer-vscode"
+  },
+  "bugs": {
+    "url": "https://github.com/theluckystrike/vercel-netlify-config-viewer-vscode/issues"
+  },
+  "homepage": "https://github.com/theluckystrike/vercel-netlify-config-viewer-vscode#readme",
+  "engines": {
+    "vscode": "^1.75.0"
+  },
+  "categories": [
+    "Other",
+    "Visualization"
+  ],
+  "keywords": [
+    "vercel",
+    "vercel.json",
+    "netlify",
+    "netlify.toml",
+    "redirects",
+    "headers",
+    "csp",
+    "viewer"
+  ],
+  "main": "./src/extension.js",
+  "activationEvents": [
+    "onUri",
+    "onCustomEditor:zovo-vercelview.viewer"
+  ],
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": true
+    },
+    "virtualWorkspaces": true
+  },
+  "contributes": {
+    "customEditors": [
+      {
+        "viewType": "zovo-vercelview.viewer",
+        "displayName": "Vercel & Netlify Config Viewer",
+        "selector": [
+          {
+            "filenamePattern": "vercel.json"
+          },
+          {
+            "filenamePattern": "netlify.toml"
+          },
+          {
+            "filenamePattern": "_redirects"
+          },
+          {
+            "filenamePattern": "_headers"
+          }
+        ],
+        "priority": "default"
+      }
+    ],
+    "commands": [
+      {
+        "command": "zovoVercelview.openWith",
+        "title": "Open in Vercel & Netlify Config Viewer",
+        "category": "Vercel & Netlify Config Viewer",
+        "icon": "$(globe)"
+      },
+      {
+        "command": "zovoVercelview.openSample",
+        "title": "Open the Sample vercel.json File",
+        "category": "Vercel & Netlify Config Viewer"
+      },
+      {
+        "command": "zovoVercelview.openWalkthrough",
+        "title": "Get Started",
+        "category": "Vercel & Netlify Config Viewer"
+      },
+      {
+        "command": "zovoVercelview.moreViewers",
+        "title": "More free tools by Zovo",
+        "category": "Vercel & Netlify Config Viewer"
+      },
+      {
+        "command": "zovoVercelview.supportDeveloper",
+        "title": "Support the developer",
+        "category": "Vercel & Netlify Config Viewer"
+      },
+      {
+        "command": "zovoVercelview.auditDeployConfig",
+        "title": "Audit Vercel & Netlify security (Pro, 1 free try)",
+        "category": "Vercel & Netlify Config Viewer"
+      },
+      {
+        "command": "zovoVercelview.diffConfigs",
+        "title": "Compare two edge configs (Pro, 1 free try)",
+        "category": "Vercel & Netlify Config Viewer"
+      },
+      {
+        "command": "zovoVercelview.exportRouteInventory",
+        "title": "Export route & header inventory (Pro, 1 free try)",
+        "category": "Vercel & Netlify Config Viewer"
+      },
+      {
+        "command": "zovoVercelview.zovoPro.auditDeployConfig",
+        "title": "Zovo Pro: Audit Vercel & Netlify security"
+      },
+      {
+        "command": "zovoVercelview.zovoPro.diffConfigs",
+        "title": "Zovo Pro: Compare two edge configs"
+      },
+      {
+        "command": "zovoVercelview.zovoPro.exportRouteInventory",
+        "title": "Zovo Pro: Export route & header inventory"
+      },
+      {
+        "command": "zovoVercelview.zovoTitle.auditDeployConfig",
+        "title": "Zovo Pro: Audit Vercel & Netlify security"
+      },
+      {
+        "command": "zovoVercelview.zovoTitle.diffConfigs",
+        "title": "Zovo Pro: Compare two edge configs"
+      },
+      {
+        "command": "zovoVercelview.zovoTitle.exportRouteInventory",
+        "title": "Zovo Pro: Export route & header inventory"
+      },
+      {
+        "command": "zovoVercelview.getPro",
+        "title": "Get Zovo Pro (USD 19 once, all Zovo extensions)",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoVercelview.payWithPayPal",
+        "title": "Pay for Zovo Pro with PayPal (USD 19, team of 5 USD 59)",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoVercelview.unlockWithSponsors",
+        "title": "I already paid: activate with GitHub Sponsors",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoVercelview.enterLicenseKey",
+        "title": "Enter Zovo Pro license key",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoVercelview.removeLicense",
+        "title": "Remove Zovo Pro from this editor",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoVercelview.payByCard",
+        "title": "Pay for Zovo Pro by card (USD 19)",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoVercelview.enterKey",
+        "title": "Enter a key",
+        "category": "Zovo Pro"
+      }
+    ],
+    "menus": {
+      "editor/title": [
+        {
+          "command": "zovoVercelview.zovoTitle.auditDeployConfig",
+          "when": "activeCustomEditorId == 'zovo-vercelview.viewer' && config.zovoVercelview.showProTools",
+          "group": "zovoPro@1"
+        },
+        {
+          "command": "zovoVercelview.zovoTitle.diffConfigs",
+          "when": "activeCustomEditorId == 'zovo-vercelview.viewer' && config.zovoVercelview.showProTools",
+          "group": "zovoPro@2"
+        },
+        {
+          "command": "zovoVercelview.zovoTitle.exportRouteInventory",
+          "when": "activeCustomEditorId == 'zovo-vercelview.viewer' && config.zovoVercelview.showProTools",
+          "group": "zovoPro@3"
+        }
+      ],
+      "explorer/context": [
+        {
+          "command": "zovoVercelview.openWith",
+          "when": "resourceFilename =~ /^(vercel\\.json|netlify\\.toml|_redirects|_headers)$/i && !explorerResourceIsFolder",
+          "group": "navigation@9"
+        },
+        {
+          "command": "zovoVercelview.zovoPro.auditDeployConfig",
+          "when": "resourceFilename =~ /^(vercel\\.json|netlify\\.toml|_redirects|_headers)$/i && !explorerResourceIsFolder && config.zovoVercelview.showProTools",
+          "group": "zovoPro@1"
+        },
+        {
+          "command": "zovoVercelview.zovoPro.diffConfigs",
+          "when": "resourceFilename =~ /^(vercel\\.json|netlify\\.toml|_redirects|_headers)$/i && !explorerResourceIsFolder && config.zovoVercelview.showProTools",
+          "group": "zovoPro@2"
+        },
+        {
+          "command": "zovoVercelview.zovoPro.exportRouteInventory",
+          "when": "resourceFilename =~ /^(vercel\\.json|netlify\\.toml|_redirects|_headers)$/i && !explorerResourceIsFolder && config.zovoVercelview.showProTools",
+          "group": "zovoPro@3"
+        }
+      ],
+      "commandPalette": [
+        {
+          "command": "zovoVercelview.auditDeployConfig",
+          "when": "config.zovoVercelview.showProTools"
+        },
+        {
+          "command": "zovoVercelview.diffConfigs",
+          "when": "config.zovoVercelview.showProTools"
+        },
+        {
+          "command": "zovoVercelview.exportRouteInventory",
+          "when": "config.zovoVercelview.showProTools"
+        },
+        {
+          "command": "zovoVercelview.zovoPro.auditDeployConfig",
+          "when": "false"
+        },
+        {
+          "command": "zovoVercelview.zovoPro.diffConfigs",
+          "when": "false"
+        },
+        {
+          "command": "zovoVercelview.zovoPro.exportRouteInventory",
+          "when": "false"
+        },
+        {
+          "command": "zovoVercelview.zovoTitle.auditDeployConfig",
+          "when": "false"
+        },
+        {
+          "command": "zovoVercelview.zovoTitle.diffConfigs",
+          "when": "false"
+        },
+        {
+          "command": "zovoVercelview.zovoTitle.exportRouteInventory",
+          "when": "false"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "Vercel & Netlify Config Viewer",
+      "properties": {
+        "zovoVercelview.maxFileMB": {
+          "type": "number",
+          "default": 16,
+          "minimum": 1,
+          "maximum": 128,
+          "description": "Files up to this size open in Vercel & Netlify Config Viewer."
+        },
+        "zovoVercelview.pageSize": {
+          "type": "number",
+          "default": 100,
+          "minimum": 20,
+          "maximum": 500,
+          "description": "Configuration entries shown on one page."
+        },
+        "zovoVercelview.showProTools": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show the Zovo Pro tools (security audit, config diff and route inventory export) in the Command Palette, the Explorer menu, the editor title menu and the viewer toolbar. Everything free stays visible."
+        },
+        "zovoVercelview.askForRating": {
+          "type": "boolean",
+          "default": true,
+          "description": "Ask once for a store rating after 3 config files open without an error across 2 days. Choosing No thanks never asks again. Nothing is sent anywhere."
+        },
+        "zovoVercelview.showSupportLinks": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show the small Rate, More free tools and Zovo Pro links at the bottom of the viewer. Nothing is sent anywhere."
+        },
+        "zovo.vercelview.trial.enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show the 7-day Zovo Pro trial button in the Pro panel."
+        }
+      }
+    },
+    "walkthroughs": [
+      {
+        "id": "zovoVercelview.start",
+        "title": "Get started with Vercel & Netlify Config Viewer",
+        "description": "Inspect vercel.json, netlify.toml, _redirects and _headers files offline in VS Code.",
+        "steps": [
+          {
+            "id": "open",
+            "title": "Open a Vercel or Netlify config file",
+            "description": "Click any vercel.json, netlify.toml, _redirects or _headers file in the Explorer, or run Open in Vercel & Netlify Config Viewer.\n[Open the sample vercel.json file](command:zovoVercelview.openSample)",
+            "media": {
+              "image": "images/screenshot.png",
+              "altText": "A vercel.json file open in the viewer showing routes, rewrites, redirects, security headers, CSP audit, cron schedules and serverless functions."
+            },
+            "completionEvents": [
+              "onCommand:zovoVercelview.openSample"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "scripts": {
+    "test": "node scripts/test.js",
+    "package": "npx -y @vscode/vsce@3 package --no-dependencies"
+  },
+  "sponsor": {
+    "url": "https://github.com/sponsors/theluckystrike/sponsorships?tier_id=679878"
+  }
+}

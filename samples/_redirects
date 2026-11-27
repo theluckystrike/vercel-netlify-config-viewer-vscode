@@ -1,0 +1,5 @@
+# Sample Netlify _redirects file
+/home              /                 301
+/api/*             https://api.example.com/:splat  200!
+/*                 /index.html       200
+/unreachable       /docs             302

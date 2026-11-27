@@ -1,0 +1,32 @@
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "20"
+  API_KEY = "live_literal_secret_token_999"
+
+[[redirects]]
+  from = "/docs/*"
+  to = "https://docs.example.com/:splat"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/old-pricing"
+  to = "/pricing"
+  status = 301
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Frame-Options = "DENY"
+    X-Content-Type-Options = "nosniff"
+    Strict-Transport-Security = "max-age=63072000; includeSubDomains"
+
+[[edge_functions]]
+  path = "/api/geo"
+  function = "geo-router"
+
+[functions."nightly-digest"]
+  schedule = "0 4 * * *"

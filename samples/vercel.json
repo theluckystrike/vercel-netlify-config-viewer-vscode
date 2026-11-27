@@ -1,0 +1,56 @@
+{
+  "framework": "nextjs",
+  "regions": ["iad1", "sfo1"],
+  "buildCommand": "npm run build",
+  "redirects": [
+    {
+      "source": "/blog/:slug",
+      "destination": "/articles/:slug",
+      "permanent": true
+    },
+    {
+      "source": "/legacy-http",
+      "destination": "http://legacy.example.com/home",
+      "permanent": false
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/(.*)",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/api/:path*",
+      "destination": "https://api.example.com/:path*"
+    }
+  ],
+  "headers": [
+    {
+      "source": "/api/(.*)",
+      "headers": [
+        { "key": "Access-Control-Allow-Origin", "value": "*" },
+        { "key": "Content-Security-Policy", "value": "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval'" }
+      ]
+    }
+  ],
+  "crons": [
+    {
+      "path": "/api/cron/cleanup",
+      "schedule": "0 3 * * *"
+    },
+    {
+      "path": "/api/cron/bad-sync",
+      "schedule": "every 5 mins"
+    }
+  ],
+  "functions": {
+    "api/report.ts": {
+      "memory": 1024,
+      "maxDuration": 60
+    }
+  },
+  "env": {
+    "PUBLIC_ENV": "production",
+    "STRIPE_KEY": "sk_live_example_hardcoded_secret_value"
+  }
+}
